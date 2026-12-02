@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#667eea" />
+  <meta name="description" content="Word Formation Master — интерактивный тренажёр словообразования в английском языке: теория, карточки, упражнения и викторина." />
+  <title>🧩 Word Formation Master — тренажёр словообразования</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <div class="hero__badge">Английский · Word Formation</div>
+      <h1 class="hero__title"><span aria-hidden="true">🧩</span> Word Formation Master</h1>
+      <p class="hero__subtitle">
+        Научись образовывать слова в английском: существительные,
+        прилагательные, наречия и глаголы.
+      </p>
+
+      <div class="hero__stats" aria-label="Содержимое тренажёра">
+        <div class="stat">
+          <span class="stat__value">43</span>
+          <span class="stat__label">карточки</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">23</span>
+          <span class="stat__label">упражнения</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">15</span>
+          <span class="stat__label">вопросов</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="hero-best">0%</span>
+          <span class="stat__label">лучший результат</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+        <path d="M0,64 C240,120 480,0 720,32 C960,64 1200,120 1440,64 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Разделы тренажёра">
+      <div class="nav__tabs" role="tablist">
+        <button class="tab is-active" role="tab" id="tab-theory" aria-selected="true" aria-controls="panel-theory" data-tab="theory">
+          <span aria-hidden="true">📖</span> Теория
+        </button>
+        <button class="tab" role="tab" id="tab-cards" aria-selected="false" aria-controls="panel-cards" data-tab="cards" tabindex="-1">
+          <span aria-hidden="true">🃏</span> Карточки
+        </button>
+        <button class="tab" role="tab" id="tab-exercises" aria-selected="false" aria-controls="panel-exercises" data-tab="exercises" tabindex="-1">
+          <span aria-hidden="true">✏️</span> Упражнения
+        </button>
+        <button class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz" tabindex="-1">
+          <span aria-hidden="true">🏆</span> Викторина
+        </button>
+      </div>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тёмную тему" title="Тёмная тема">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+      </button>
+    </nav>
+  </div>
+
+  <main id="main" class="main">
+    <!-- ═══════════════ ТЕОРИЯ ═══════════════ -->
+    <section class="panel is-active" id="panel-theory" role="tabpanel" aria-labelledby="tab-theory">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Шпаргалка</p>
+          <h2>Правила словообразования</h2>
+          <p class="section-head__text">Три главных семейства суффиксов и форм. Нажми на слово, чтобы услышать его произношение.</p>
+        </div>
+        <div class="section-head__mark" aria-hidden="true">📖</div>
+      </div>
+
+      <div class="theory-grid">
+        <article class="theory-card theory-card--nouns">
+          <header class="theory-card__head">
+            <span class="theory-card__icon" aria-hidden="true">🏷️</span>
+            <div>
+              <h3>Существительные</h3>
+              <p class="theory-card__suffix">-ment · -ance · -tion</p>
+            </div>
+          </header>
+          <ul class="word-list" id="theory-nouns"></ul>
+        </article>
+
+        <article class="theory-card theory-card--adjectives">
+          <header class="theory-card__head">
+            <span class="theory-card__icon" aria-hidden="true">🎨</span>
+            <div>
+              <h3>Прилагательные и наречия</h3>
+              <p class="theory-card__suffix">-ic · -ical · -ically</p>
+            </div>
+          </header>
+          <ul class="word-list" id="theory-adjectives"></ul>
+        </article>
+
+        <article class="theory-card theory-card--verbs">
+          <header class="theory-card__head">
+            <span class="theory-card__icon" aria-hidden="true">⚡</span>
+            <div>
+              <h3>Глаголы</h3>
+              <p class="theory-card__suffix">en- / -en</p>
+            </div>
+          </header>
+          <ul class="word-list" id="theory-verbs"></ul>
+        </article>
+      </div>
+
+      <aside class="notice" aria-label="Важное правило про формы в тексте">
+        <span class="notice__icon" aria-hidden="true">⚠️</span>
+        <div>
+          <h3>Важно про формы в тексте</h3>
+          <ul>
+            <li>Существительные часто стоят во множественном числе: <em>several governments, new requirements, achievements</em>.</li>
+            <li>Прилагательные не меняются по числу: <em>heroic efforts, energetic debate</em>.</li>
+            <li>Наречия не меняются: <em>worked energetically, acted heroically</em>.</li>
+            <li>Глагол после <em>to</em> — инфинитив; после <em>have/has</em> — 3-я форма; после предлога — <em>-ing</em>: <em>aims to strengthen, has deepened, before making</em>.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ═══════════════ КАРТОЧКИ ═══════════════ -->
+    <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Флеш-карточки</p>
+          <h2>Переверни и запомни</h2>
+          <p class="section-head__text">Нажми на карточку, чтобы увидеть производное слово. Открыто <strong id="cards-opened">0</strong> из 43.</p>
+        </div>
+        <div class="section-head__actions">
+          <button class="btn btn--ghost" id="cards-shuffle" type="button"><span aria-hidden="true">🔀</span> Перемешать</button>
+          <button class="btn btn--ghost" id="cards-reset" type="button"><span aria-hidden="true">🔄</span> Сбросить</button>
+        </div>
+      </div>
+
+      <div class="progress progress--slim" aria-hidden="true">
+        <div class="progress__bar" id="cards-progress" style="width:0%"></div>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- ═══════════════ УПРАЖНЕНИЯ ═══════════════ -->
+    <section class="panel" id="panel-exercises" role="tabpanel" aria-labelledby="tab-exercises" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Практика</p>
+          <h2>Вставь нужную форму</h2>
+          <p class="section-head__text">Подсказка в скобках — исходное слово. Впиши производную форму и нажми «Проверить».</p>
+        </div>
+        <div class="section-head__actions">
+          <button class="btn btn--ghost" id="exercises-shuffle" type="button"><span aria-hidden="true">🔀</span> Случайный порядок</button>
+        </div>
+      </div>
+
+      <div class="exercise-toolbar">
+        <div class="exercise-toolbar__score">
+          <span class="score-pill" id="exercise-score">Правильно: 0 / 58</span>
+          <span class="score-best" id="exercise-best"></span>
+        </div>
+        <div class="exercise-toolbar__actions">
+          <button class="btn btn--primary" id="exercises-check" type="button"><span aria-hidden="true">✅</span> Проверить</button>
+          <button class="btn btn--ghost" id="exercises-reset" type="button"><span aria-hidden="true">🔄</span> Сбросить</button>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress__bar" id="exercise-progress" style="width:0%"></div>
+      </div>
+
+      <div class="exercises-list" id="exercises-list"></div>
+    </section>
+
+    <!-- ═══════════════ ВИКТОРИНА ═══════════════ -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Проверка знаний</p>
+          <h2>Викторина на 15 вопросов</h2>
+          <p class="section-head__text">Выбери один вариант в каждом вопросе, затем узнай свой результат.</p>
+        </div>
+        <div class="section-head__mark" aria-hidden="true">🏆</div>
+      </div>
+
+      <div class="quiz-toolbar">
+        <span class="score-pill" id="quiz-progress-label">Отвечено: 0 / 15</span>
+        <div class="exercise-toolbar__actions">
+          <button class="btn btn--primary" id="quiz-check" type="button"><span aria-hidden="true">🏁</span> Показать результат</button>
+          <button class="btn btn--ghost" id="quiz-reset" type="button"><span aria-hidden="true">🔄</span> Заново</button>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress__bar" id="quiz-progress" style="width:0%"></div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+
+      <div class="quiz-result" id="quiz-result" role="status" aria-live="polite" hidden>
+        <div class="quiz-result__score" id="quiz-result-score"></div>
+        <p class="quiz-result__text" id="quiz-result-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Word Formation Master</strong> · тренажёр английского словообразования</p>
+    <p class="footer__meta">HTML5 · CSS3 · Vanilla JS · прогресс сохраняется в браузере</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
